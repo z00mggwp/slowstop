@@ -29,6 +29,13 @@ web  stops
   nginx handles SIGQUIT
 ```
 
+With [Scoop](https://scoop.sh):
+
+```
+scoop bucket add z00 https://github.com/z00mggwp/scoop-bucket
+scoop install z00/slowstop
+```
+
 ## Install
 
 One file for Linux, macOS and Windows from the [releases](https://github.com/z00mggwp/slowstop/releases), or:
