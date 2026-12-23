@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # slowstop
 
 `docker stop` and `docker compose down` take 10 seconds, every time. That is no work being done: Docker asks the container to stop, nobody in it listens, and after the timeout it is killed. A database that is killed like that may have to repair itself.
