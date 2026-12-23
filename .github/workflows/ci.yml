@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache: false }
+      - run: test -z "$(gofmt -l . | tee /dev/stderr)" && go vet ./... && go test ./... && go build -o slowstop .
+      - run: bash tests/real.sh
+  other:
+    strategy:
+      matrix: { os: [windows-latest, macos-15-intel] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache: false }
+      - run: go test ./...
