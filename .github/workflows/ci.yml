@@ -7,8 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with: { go-version: stable, cache: false }
-      - run: test -z "$(gofmt -l . | tee /dev/stderr)" && go vet ./... && go test ./... && go build -o slowstop .
+      - run: go vet ./... && go test ./... && go build -o slowstop .
       - run: bash tests/real.sh
+      - run: gofmt -d . | tee /tmp/format; test ! -s /tmp/format
   other:
     strategy:
       matrix: { os: [windows-latest, macos-15-intel] }

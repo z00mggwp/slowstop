@@ -162,7 +162,9 @@ func diagnose(main Proc, all []Proc, stopSignal string, compose bool) (Finding, 
 		return Finding{}, err
 	}
 	useInit := "docker run --init"
-	useSignal := func(s string) string { return "docker run --stop-signal " + s + ", or STOPSIGNAL " + s + " in the Dockerfile" }
+	useSignal := func(s string) string {
+		return "docker run --stop-signal " + s + ", or STOPSIGNAL " + s + " in the Dockerfile"
+	}
 	if compose {
 		useInit = "compose.yaml: init: true"
 		useSignal = func(s string) string { return "compose.yaml: stop_signal: " + s }
