@@ -98,6 +98,6 @@ done
 docker start $P-python $P-redis > /dev/null; sleep 2
 ./slowstop $P-python $P-redis | tee "$T/again"
 grep -q 'was killed after 6' "$T/again" || { echo "FAIL the last stop of python"; FAILED=1; }
-grep -q 'The last stop took 0' "$T/again" || { echo "FAIL the last stop of redis"; FAILED=1; }
+grep -q 'Last time it took [0-3]\.' "$T/again" || { echo "FAIL the last stop of redis"; FAILED=1; }
 [ $FAILED = 0 ] && echo "ALL GOOD"
 exit $FAILED

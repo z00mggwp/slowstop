@@ -150,7 +150,7 @@ func print(out io.Writer, results []Result) {
 			if r.Killed {
 				how = "was killed after"
 			}
-			fmt.Fprintf(out, "  The last stop %s %.1f s, on %s\n", how, *r.LastStop, r.when.Format("Jan 2 15:04"))
+			fmt.Fprintf(out, "  Last time it %s %.1f s, on %s\n", how, *r.LastStop, r.when.Format("Jan 2 15:04"))
 		}
 	}
 }
